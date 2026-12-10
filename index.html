@@ -1,65 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR Nexus | QR codes com inteligência</title>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gere e baixe QR Codes para seus links, direto no navegador.">
+  <title>QR Nexus | Gerador de QR Code</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script defer src="script.js"></script>
 </head>
-
 <body>
-
-    <div class="app-shell">
-        <aside class="sidebar">
-            <a class="brand" href="#gerador" data-view="gerador"><span class="brand-mark">⌁</span><span>QR<span class="brand-accent">NEXUS</span></span></a>
-            <p class="sidebar-label">WORKSPACE</p>
-            <nav>
-                <a class="nav-link active" href="#gerador" data-view="gerador"><span>⌁</span> Gerador</a>
-                <a class="nav-link" href="#historico" data-view="historico"><span>◷</span> Histórico</a>
-                <a class="nav-link" href="#estatisticas" data-view="estatisticas"><span>◌</span> Métricas</a>
-            </nav>
-            <div class="sidebar-bottom">
-                <div class="status-dot"><i></i> Sistema operacional</div>
-                <button class="ghost-button" id="themeToggle" type="button">◐ <span>Alternar tema</span></button>
-            </div>
-        </aside>
-
-        <main class="main-content">
-            <header class="topbar">
-                <div class="mobile-brand"><span class="brand-mark">⌁</span> QR<span class="brand-accent">NEXUS</span></div>
-                <div class="topbar-actions"><span class="live-pill"><i></i> AO VIVO</span><button class="avatar" id="accountButton" type="button">?</button></div>
-            </header>
-
-            <section class="view active" id="view-gerador">
-                <div class="eyebrow">CENTRAL DE CRIAÇÃO <span>/</span> 01</div>
-                <div class="hero-heading"><div><h1>Seu link.<br><em>Uma nova dimensão.</em></h1><p>Transforme qualquer URL em uma experiência física, instantaneamente.</p></div><div class="hero-orbit"><span>QR</span><b></b><i></i></div></div>
-                <div class="generator-grid">
-                    <div class="panel input-panel"><div class="panel-heading"><div class="panel-icon">↗</div><div><h2>Gerar novo código</h2><p>Insira o destino do seu QR Code</p></div></div>
-                        <label for="linkInput">URL DE DESTINO</label><div class="input-wrap"><span>https://</span><input type="url" id="linkInput" placeholder="seusite.com/pagina" autocomplete="url"></div><p class="field-error" id="fieldError"></p>
-                        <div class="options-row"><label class="check-label"><input type="checkbox" id="saveQr" checked><span class="fake-check">✓</span> Salvar no histórico</label><span class="secure-text">⌁ seus dados protegidos</span></div>
-                        <button class="primary-button" id="generateButton" type="button"><span>GERAR QR CODE</span><b>↗</b></button>
-                    </div>
-                    <div class="panel preview-panel"><div class="preview-top"><span>PRÉ-VISUALIZAÇÃO</span><span class="badge" id="qrState">AGUARDANDO LINK</span></div><div id="qrPlaceholder"><div class="placeholder-grid">+</div><strong>Seu QR Code<br>aparecerá aqui</strong><span>O resultado será gerado nesta área</span></div><div id="qrcode"></div><div class="qr-actions"><button class="secondary-button" id="downloadButton" type="button" disabled>↓ Baixar PNG</button><button class="secondary-button" id="copyButton" type="button" disabled>▣ Copiar link</button></div></div>
-                </div>
-                <div class="stats-grid"><div class="stat-card"><span class="stat-symbol cyan">◉</span><small>QR CODES GERADOS</small><strong id="totalQR">0</strong><span class="stat-trend">↗ nesta sessão</span></div><div class="stat-card"><span class="stat-symbol orange">◌</span><small>USUÁRIOS NEXUS</small><strong id="totalUsers">0</strong><span class="stat-trend">comunidade ativa</span></div><div class="stat-card"><span class="stat-symbol violet">◍</span><small>ACESSOS TOTAIS</small><strong id="totalVisits">0</strong><span class="stat-trend">última atualização agora</span></div></div>
-            </section>
-
-            <section class="view" id="view-historico"><div class="eyebrow">WORKSPACE <span>/</span> 02</div><h1 class="page-title">Seu histórico<span>.</span></h1><p class="page-lead">Todos os códigos que você criou, em um só lugar.</p><div class="panel history-panel"><div class="table-head"><span>DESTINO</span><span>CRIADO EM</span><span>STATUS</span></div><div id="historyList"><div class="empty-state">Ainda não há códigos salvos.<br><small>Gere seu primeiro QR Code para vê-lo aqui.</small></div></div></div></section>
-            <section class="view" id="view-estatisticas"><div class="eyebrow">WORKSPACE <span>/</span> 03</div><h1 class="page-title">Visão geral<span>.</span></h1><p class="page-lead">Acompanhe o pulso do seu workspace em tempo real.</p><div class="stats-grid large-stats"><div class="stat-card"><span class="stat-symbol cyan">◉</span><small>QR CODES GERADOS</small><strong id="totalQRLarge">0</strong></div><div class="stat-card"><span class="stat-symbol orange">◌</span><small>USUÁRIOS NEXUS</small><strong id="totalUsersLarge">0</strong></div><div class="stat-card"><span class="stat-symbol violet">◍</span><small>ACESSOS TOTAIS</small><strong id="totalVisitsLarge">0</strong></div></div><div class="panel insight-panel"><span class="panel-icon">✦</span><div><h2>Seu espaço está pronto</h2><p>Conecte o Supabase para sincronizar estes dados entre dispositivos e acompanhar sua comunidade com precisão.</p></div></div></section>
-            <footer><span>QR NEXUS <b>•</b> ENGINEERED FOR CONNECTION, CREATED BY CHRISTIAN</span><span>v1.0.0 / <a href="#">STATUS</a></span></footer>
-        </main>
-    </div>
-
-    <div class="modal-backdrop" id="authModal"><div class="auth-modal"><button class="close-modal" id="closeModal" type="button">×</button><span class="modal-kicker">QR NEXUS ACCOUNT</span><h2 id="authTitle">Entre no seu workspace</h2><p id="authSubtitle">Acesse seu histórico e crie sem limites.</p><form id="authForm"><label>NOME <input type="text" id="nameInput" placeholder="Como devemos chamar você?" hidden></label><label>E-MAIL <input type="email" id="emailInput" placeholder="voce@exemplo.com" required></label><label>SENHA <input type="password" id="passwordInput" placeholder="Mínimo de 6 caracteres" required minlength="6"></label><button class="primary-button" type="submit" id="authSubmit">ENTRAR <b>↗</b></button></form><button class="modal-switch" id="authSwitch" type="button">Ainda não tenho uma conta →</button><p class="auth-message" id="authMessage"></p></div></div>
-
-    <script src="script.js"></script>
-
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="./"><span class="brand-mark">⌁</span> QR<span>NEXUS</span></a><span class="local-note">GRATUITO · SEM CADASTRO</span></header>
+    <section class="hero">
+      <p class="eyebrow">GERADOR DE QR CODE</p>
+      <h1>Seu link, pronto<br><em>para escanear.</em></h1>
+      <p class="intro">Cole um link, gere seu código e baixe a imagem. Tudo acontece no seu navegador.</p>
+    </section>
+    <section class="workspace" aria-label="Gerador de QR Code">
+      <form class="panel form-panel" id="generatorForm" novalidate>
+        <label for="linkInput">LINK DE DESTINO</label>
+        <div class="input-wrap"><span aria-hidden="true">↗</span><input id="linkInput" name="url" type="url" placeholder="https://seusite.com" autocomplete="url" required></div>
+        <p class="error" id="formError" role="alert" aria-live="polite"></p>
+        <button class="primary" type="submit">GERAR QR CODE <b aria-hidden="true">→</b></button>
+        <p class="privacy">Seu link não é enviado nem salvo.</p>
+      </form>
+      <div class="panel result-panel" aria-live="polite">
+        <div class="result-heading"><span>SEU QR CODE</span><span id="resultState" class="state">AGUARDANDO LINK</span></div>
+        <div class="preview" id="preview"><div class="placeholder" aria-hidden="true">⌁</div><strong>O código aparece aqui</strong><small>Insira um link para começar</small></div>
+        <div id="qrcode" class="qr-output" hidden></div>
+        <div class="actions"><button class="secondary" id="downloadButton" type="button" disabled>↓ Baixar PNG</button><button class="secondary" id="copyButton" type="button" disabled>▣ Copiar link</button></div>
+      </div>
+    </section>
+    <footer>QR NEXUS <span>Feito para conectar.</span></footer>
+  </main>
 </body>
 </html>
+
